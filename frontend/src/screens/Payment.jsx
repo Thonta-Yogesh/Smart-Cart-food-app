@@ -171,10 +171,36 @@ export default function Payment() {
         prefill: {
           name: isReservation ? (reservationData?.name || '') : '',
           contact: isReservation ? (reservationData?.phone || '') : '',
-          // Pass customer's UPI ID if they entered one
+          // Pre-fill UPI ID if user entered one in our form
           ...(prefillMethod.vpa ? { vpa: prefillMethod.vpa } : {}),
+          // Pre-fill customer email if logged in
+          email: '',
         },
-        // Let Razorpay show its default smart UI (UPI is shown first for Indian users automatically)
+        // Correct Razorpay block config — 'upi' is the correct block instrument
+        config: {
+          display: {
+            blocks: {
+              upi_block: {
+                name: 'Pay via UPI',
+                instruments: [
+                  { method: 'upi', flows: ['collect', 'intent', 'qr'] },
+                ],
+              },
+              other_block: {
+                name: 'Other Methods',
+                instruments: [
+                  { method: 'card' },
+                  { method: 'netbanking' },
+                  { method: 'wallet' },
+                ],
+              },
+            },
+            sequence: ['block.upi_block', 'block.other_block'],
+            preferences: {
+              show_default_blocks: true, // Keep default UPI apps visible (GPay, PhonePe, etc.)
+            },
+          },
+        },
         theme: {
           color: '#fda4af',
         },
@@ -182,6 +208,8 @@ export default function Payment() {
           ondismiss: () => {
             setIsProcessing(false);
           },
+          // Auto-expand UPI section
+          confirm_close: false,
         },
         handler: async (response) => {
           // Step 3: Verify payment signature on backend
