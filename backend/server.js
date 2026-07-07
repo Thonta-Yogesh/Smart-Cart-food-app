@@ -16,6 +16,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/food', require('./routes/food'));
 app.use('/api/order', require('./routes/order'));
 app.use('/api/reservation', require('./routes/reservation'));
+app.use('/api/payment', require('./routes/payment'));
 
 const connectDB = async () => {
   try {

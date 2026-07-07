@@ -1,0 +1,696 @@
+/* ═══════════════════════════════════════════
+   Payment.css — Payment Gateway Page Styles
+   ═══════════════════════════════════════════ */
+
+/* ── Merchant UPI Banner ── */
+.merchant-upi-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.08), rgba(74, 222, 128, 0.04));
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.merchant-upi-icon { font-size: 1.8rem; line-height: 1; }
+.merchant-upi-title {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 2px;
+}
+.merchant-upi-id {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  color: #fff;
+  font-weight: 600;
+}
+.merchant-upi-id strong { color: #4ade80; }
+.merchant-upi-badge {
+  margin-left: auto;
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  padding: 5px 14px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ── UPI Hint below input ── */
+.upi-hint {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.4);
+  padding: 6px 2px;
+}
+.upi-hint strong { color: var(--accent-peach); }
+
+/* ── Razorpay note ── */
+.razorpay-note {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 6px;
+}
+
+/* ── Razorpay loading notice ── */
+.razorpay-loading-notice {
+  background: rgba(253, 164, 175, 0.08);
+  border: 1px solid rgba(253, 164, 175, 0.2);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  color: var(--accent-peach);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+
+.payment-page {
+  padding: 100px 0 80px;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(253, 164, 175, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(253, 164, 175, 0.04) 0%, transparent 50%);
+}
+
+/* ── Page Title ── */
+.payment-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.payment-title span { color: var(--accent-peach); }
+.payment-subtitle {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+/* ── Secure badge ── */
+.secure-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  color: #4ade80;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 30px;
+  letter-spacing: 0.03em;
+}
+
+/* ── Demo Skip Banner ── */
+.demo-banner {
+  background: linear-gradient(135deg, rgba(253, 164, 175, 0.12), rgba(253, 164, 175, 0.06));
+  border: 1px solid rgba(253, 164, 175, 0.3);
+  border-radius: 16px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.demo-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.demo-banner-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.demo-banner-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 2px;
+}
+.demo-banner-sub {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+.btn-skip-demo {
+  background: linear-gradient(135deg, var(--accent-peach), #fecdd3);
+  color: #0b0b0c;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(253, 164, 175, 0.3);
+  letter-spacing: 0.02em;
+}
+.btn-skip-demo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(253, 164, 175, 0.45);
+}
+.btn-skip-demo:active { transform: translateY(0); }
+.btn-skip-demo:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Left Column: Payment Methods Card ── */
+.payment-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 32px;
+}
+
+/* ── Method Tabs ── */
+.method-tabs {
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 14px;
+  padding: 6px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.method-tab {
+  flex: 1;
+  min-width: 70px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 10px 8px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  text-align: center;
+}
+.method-tab.active {
+  background: var(--accent-peach);
+  color: #0b0b0c;
+  box-shadow: 0 4px 15px rgba(253, 164, 175, 0.3);
+}
+
+/* ── UPI Section ── */
+.upi-logos {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.upi-logo-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 70px;
+  flex: 1;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.upi-logo-btn:hover,
+.upi-logo-btn.selected {
+  background: rgba(253, 164, 175, 0.1);
+  border-color: rgba(253, 164, 175, 0.4);
+  color: var(--accent-peach);
+}
+.upi-logo-btn .upi-icon { font-size: 1.6rem; }
+
+.payment-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.payment-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  letter-spacing: 0.01em;
+}
+.payment-input:focus {
+  outline: none;
+  border-color: var(--accent-peach);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 3px rgba(253, 164, 175, 0.15);
+}
+.payment-input::placeholder { color: rgba(255, 255, 255, 0.25); }
+.payment-input option {
+  background: #131315;
+  color: #fff;
+}
+
+/* ── Credit Card Preview ── */
+.card-preview-wrapper {
+  perspective: 1000px;
+  margin-bottom: 28px;
+  height: 180px;
+}
+.card-preview {
+  width: 100%;
+  height: 180px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 18px;
+}
+.card-preview.flipped { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-front {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.card-back {
+  background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: rotateY(180deg);
+}
+
+.card-chip {
+  width: 44px;
+  height: 34px;
+  background: linear-gradient(135deg, #d4af37, #f5d060);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.card-chip::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(0,0,0,0.3);
+  transform: translateY(-50%);
+}
+.card-chip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(0,0,0,0.3);
+  transform: translateX(-50%);
+}
+
+.card-number-display {
+  font-family: 'Courier New', monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.25em;
+  text-align: center;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.card-label-sm {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 3px;
+}
+.card-value-sm {
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.card-network {
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.03em;
+}
+.card-network .visa { color: #1a1aff; text-shadow: 0 0 10px rgba(26,26,255,0.5); }
+.card-network .mc { color: #eb001b; }
+
+/* Card back */
+.card-back-stripe {
+  background: rgba(0,0,0,0.7);
+  height: 44px;
+  margin: -24px -24px 20px;
+  border-radius: 18px 18px 0 0;
+}
+.card-cvv-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.card-cvv-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.6);
+}
+.card-cvv-box {
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 6px 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  color: #fff;
+  letter-spacing: 0.2em;
+}
+
+/* Card form fields */
+.card-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.card-form-grid .full-width { grid-column: 1 / -1; }
+
+/* ── Wallet buttons ── */
+.wallet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.wallet-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  width: 100%;
+  text-align: left;
+}
+.wallet-btn:hover,
+.wallet-btn.selected {
+  background: rgba(253, 164, 175, 0.08);
+  border-color: rgba(253, 164, 175, 0.35);
+  color: #fff;
+}
+.wallet-btn .wallet-icon { font-size: 1.6rem; line-height: 1; }
+
+/* Net Banking */
+.bank-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.bank-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  width: 100%;
+}
+.bank-btn:hover,
+.bank-btn.selected {
+  background: rgba(253, 164, 175, 0.08);
+  border-color: rgba(253, 164, 175, 0.3);
+  color: #fff;
+}
+.bank-icon { font-size: 1.3rem; }
+
+/* ── Pay Now Button ── */
+.btn-pay-now {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent-peach), #fecdd3);
+  color: #0b0b0c;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.03em;
+  box-shadow: 0 6px 24px rgba(253, 164, 175, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.btn-pay-now:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 36px rgba(253, 164, 175, 0.45);
+}
+.btn-pay-now:active { transform: translateY(0); }
+.btn-pay-now:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading spinner */
+.pay-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(11, 11, 12, 0.3);
+  border-top-color: #0b0b0c;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Right Column: Order Summary ── */
+.order-summary-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 28px;
+  position: sticky;
+  top: 100px;
+}
+.summary-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.summary-items {
+  margin-bottom: 20px;
+}
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.92rem;
+}
+.summary-item:last-child { border-bottom: none; }
+.summary-item-name { color: rgba(255, 255, 255, 0.75); }
+.summary-item-qty {
+  font-size: 0.8rem;
+  color: var(--accent-peach);
+  font-weight: 700;
+}
+.summary-item-price { color: #fff; font-weight: 600; }
+
+.summary-divider {
+  border: none;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  margin: 16px 0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 10px;
+}
+.summary-row.discount { color: #4ade80; }
+.summary-row.total {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.summary-row.total span:last-child { color: var(--accent-peach); }
+
+/* Type badge */
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 30px;
+  margin-bottom: 16px;
+}
+.type-badge.delivery {
+  background: rgba(96, 165, 250, 0.12);
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+.type-badge.table {
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.25);
+}
+.type-badge.reservation {
+  background: rgba(253, 164, 175, 0.12);
+  color: var(--accent-peach);
+  border: 1px solid rgba(253, 164, 175, 0.25);
+}
+
+/* ── Payment Processing Overlay ── */
+.processing-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 11, 12, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  gap: 24px;
+}
+.processing-spinner {
+  width: 64px;
+  height: 64px;
+  border: 5px solid rgba(253, 164, 175, 0.2);
+  border-top-color: var(--accent-peach);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+.processing-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+.processing-sub {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+  margin-top: -16px;
+}
+
+/* ── Success Overlay ── */
+.success-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 11, 12, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  gap: 16px;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  box-shadow: 0 0 40px rgba(74, 222, 128, 0.4);
+  animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.success-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+}
+.success-sub { color: rgba(255, 255, 255, 0.55); font-size: 0.95rem; }
+
+/* ── Reservation Fee Notice ── */
+.res-fee-notice {
+  background: rgba(253, 164, 175, 0.08);
+  border: 1px solid rgba(253, 164, 175, 0.2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.res-fee-notice strong { color: var(--accent-peach); }
+
+@media (max-width: 991px) {
+  .order-summary-card { position: relative; top: 0; }
+  .payment-title { font-size: 2rem; }
+  .card-form-grid { grid-template-columns: 1fr; }
+  .card-form-grid .full-width { grid-column: 1; }
+  .wallet-grid { grid-template-columns: 1fr; }
+  .bank-grid { grid-template-columns: 1fr; }
+}

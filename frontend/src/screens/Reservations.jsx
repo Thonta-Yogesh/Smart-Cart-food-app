@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 /* Styles: uses global index.css (.res-input, .auth-form-container, .section-tag, .btn-peach) */
 
 export default function Reservations() {
+  const navigate = useNavigate();
   const [reservations, setReservations] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [booking, setBooking] = useState({ name: '', phone: '', date: '', time: '7:00 PM', guests: '2' });
@@ -52,38 +54,22 @@ export default function Reservations() {
     }
   };
 
-  const handleBookingSubmit = async (e) => {
+  const handleBookingSubmit = (e) => {
     e.preventDefault();
-    const token = localStorage.getItem('smartCartAuthToken');
-    
-    try {
-      const response = await fetch('https://yumcafe.onrender.com/api/reservation/book', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token && { 'auth-token': token })
-        },
-        body: JSON.stringify(booking)
-      });
-      
-      const json = await response.json();
-      if (json.success) {
-        if (!token) {
-          // If not logged in, save to local storage as well so they can see it in this session
-          const existing = JSON.parse(localStorage.getItem('smartCartReservations') || '[]');
-          localStorage.setItem('smartCartReservations', JSON.stringify([...existing, { ...booking, id: json.reservation._id }]));
-        }
-        fetchReservations();
-        alert(`🎉 Table booked successfully for ${booking.name} on ${booking.date} at ${booking.time} for ${booking.guests} guests!`);
-        setBooking({ name: '', phone: '', date: '', time: '7:00 PM', guests: '2' });
-        setIsModalOpen(false);
-      } else {
-        alert("Error booking table: " + json.error);
-      }
-    } catch (error) {
-      console.error("Error booking:", error);
-      alert("Failed to connect to server.");
+    if (!booking.name || !booking.phone || !booking.date || !booking.time || !booking.guests) {
+      alert('Please fill in all fields.');
+      return;
     }
+    // Navigate to payment page with reservation details + ₹299 fee
+    setIsModalOpen(false);
+    navigate('/payment', {
+      state: {
+        isReservation: true,
+        reservationData: { ...booking },
+        amount: 299,
+        description: 'Table Reservation Fee',
+      },
+    });
   };
 
   return (
@@ -272,9 +258,81 @@ export default function Reservations() {
                 </div>
               </div>
 
+              {/* Reservation Fee Notice */}
+              <div style={{
+                background: 'rgba(253, 164, 175, 0.08)',
+                border: '1px solid rgba(253, 164, 175, 0.2)',
+                borderRadius: '12px',
+                padding: '14px 18px',
+                marginTop: '20px',
+                fontSize: '0.88rem',
+                color: 'rgba(255,255,255,0.7)'
+              }}>
+                💳 A <strong style={{ color: 'var(--accent-peach)' }}>₹299 refundable reservation fee</strong> will be charged to secure your table. It is adjusted against your final bill.
+              </div>
+
               <button type="submit" className="btn btn-peach w-100 mt-4 py-3 fw-bold" style={{ fontSize: '1.1rem' }}>
-                Confirm Reservation
+                Proceed to Pay ₹299 →
               </button>
+
+              {/* Demo Skip inside Modal */}
+              <div style={{
+                background: 'rgba(253, 164, 175, 0.06)',
+                border: '1px dashed rgba(253, 164, 175, 0.25)',
+                borderRadius: '10px',
+                padding: '12px 16px',
+                marginTop: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap'
+              }}>
+                <span style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)' }}>🧪 Demo: skip payment &amp; book directly</span>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (!booking.name || !booking.phone || !booking.date) {
+                      alert('Please fill name, phone, and date first.');
+                      return;
+                    }
+                    const token = localStorage.getItem('smartCartAuthToken');
+                    try {
+                      const response = await fetch('https://yumcafe.onrender.com/api/reservation/book', {
+                        method: 'POST',
+                        headers: {
+                          'Content-Type': 'application/json',
+                          ...(token && { 'auth-token': token }),
+                        },
+                        body: JSON.stringify(booking),
+                      });
+                      const json = await response.json();
+                      if (json.success) {
+                        fetchReservations();
+                        alert(`✅ Demo: Table booked for ${booking.name}!`);
+                        setBooking({ name: '', phone: '', date: '', time: '7:00 PM', guests: '2' });
+                        setIsModalOpen(false);
+                      } else {
+                        alert('Error: ' + json.error);
+                      }
+                    } catch (err) {
+                      alert('Error: ' + err.message);
+                    }
+                  }}
+                  style={{
+                    background: 'transparent',
+                    border: '1px solid rgba(253,164,175,0.4)',
+                    color: 'var(--accent-peach)',
+                    borderRadius: '20px',
+                    padding: '6px 16px',
+                    fontSize: '0.82rem',
+                    fontWeight: '700',
+                    cursor: 'pointer'
+                  }}
+                >
+                  ⚡ Skip (Demo)
+                </button>
+              </div>
             </form>
           </div>
         </div>

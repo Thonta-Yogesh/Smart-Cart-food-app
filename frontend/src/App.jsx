@@ -10,6 +10,7 @@ import ResetPassword from './screens/ResetPassword';
 import MenuPage from './screens/MenuPage';
 import OrderTracking from './screens/OrderTracking';
 import Reservations from './screens/Reservations';
+import Payment from './screens/Payment';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { CartProvider } from './components/ContextReducer';
@@ -43,6 +44,7 @@ function App() {
             <Route exact path="/menu" element={<MenuPage />} />
             <Route exact path="/tracking" element={<OrderTracking />} />
             <Route exact path="/reservations" element={<Reservations />} />
+            <Route exact path="/payment" element={<Payment />} />
           </Routes>
           <Footer />
         </div>

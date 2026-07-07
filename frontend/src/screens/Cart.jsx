@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useCart, useDispatchCart } from '../components/ContextReducer';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -95,7 +95,13 @@ export default function Cart() {
     }
   };
 
-  const handleCheckOut = async () => {
+  const handleCheckOut = () => {
+    if (!localStorage.getItem('smartCartAuthToken')) {
+      alert('Please login to place an order.');
+      navigate('/login');
+      return;
+    }
+
     let fullAddress = '';
     if (orderType === 'Delivery') {
       if (!flatNo || !street) {
@@ -110,10 +116,11 @@ export default function Cart() {
       }
     }
 
-    try {
-      const response = await axios.post(
-        'https://yumcafe.onrender.com/api/order/place',
-        {
+    // Navigate to Payment page with all order data
+    navigate('/payment', {
+      state: {
+        isReservation: false,
+        orderData: {
           items: data.map(item => ({ foodId: item.id, name: item.name, quantity: item.qty, price: item.price })),
           subTotal,
           discount: discountAmount,
@@ -122,23 +129,10 @@ export default function Cart() {
           totalAmount: finalTotal,
           orderType,
           address: fullAddress,
-          tableNo: orderType === 'Table' ? tableNo : ''
+          tableNo: orderType === 'Table' ? tableNo : '',
         },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-            'auth-token': localStorage.getItem('smartCartAuthToken'),
-          }
-        }
-      );
-      if (response.data.success) {
-        dispatch({ type: 'DROP' });
-        navigate('/tracking', { state: { orderType, tableNo: orderType === 'Table' ? tableNo : '' } });
-      }
-    } catch(err) {
-      console.error(err);
-      alert("Checkout Failed: " + (err.response?.data?.error || err.message));
-    }
+      },
+    });
   };
 
   return (
