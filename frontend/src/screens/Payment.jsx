@@ -171,22 +171,12 @@ export default function Payment() {
         prefill: {
           name: isReservation ? (reservationData?.name || '') : '',
           contact: isReservation ? (reservationData?.phone || '') : '',
-          ...prefillMethod,
+          // Pass customer's UPI ID if they entered one
+          ...(prefillMethod.vpa ? { vpa: prefillMethod.vpa } : {}),
         },
-        config: {
-          display: {
-            // Show UPI as the default payment method
-            blocks: {
-              utib: { name: 'Pay via UPI', instruments: [{ method: 'upi' }] },
-              other: { name: 'Other Payment Methods', instruments: [{ method: 'card' }, { method: 'netbanking' }, { method: 'wallet' }] },
-            },
-            sequence: ['block.utib', 'block.other'],
-            preferences: { show_default_blocks: false },
-          },
-        },
+        // Let Razorpay show its default smart UI (UPI is shown first for Indian users automatically)
         theme: {
           color: '#fda4af',
-          backdrop_color: 'rgba(11, 11, 12, 0.9)',
         },
         modal: {
           ondismiss: () => {
